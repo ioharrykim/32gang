@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>대한민국 32강 실시간 경우의 수</title>
+    <meta
+      name="description"
+      content="2026 북중미 월드컵 대한민국 32강 진출 실시간 경우의 수 계산기"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c52835'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white'%3EKOR%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <a class="brand" href="#summary" aria-label="대한민국 32강 실시간 경우의 수">
+        <span>KOR</span>
+        <strong>32강 계산기</strong>
+      </a>
+      <nav class="nav" aria-label="화면 이동">
+        <a href="#matches">경기</a>
+        <a href="#thirds">3위표</a>
+        <a href="#bracket">대진</a>
+      </nav>
+    </header>
+
+    <a class="floating-summary" id="floatingSummary" href="#matches" aria-live="polite">
+      <span class="floating-summary-label">대한민국 기준선</span>
+      <strong id="floatingTitle">계산 중</strong>
+      <span id="floatingMeta">3위표 확인 중</span>
+    </a>
+
+    <main>
+      <section class="dashboard" id="summary">
+        <div class="sync-strip">
+          <div>
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong id="syncTitle">실시간 데이터 연결 중</strong>
+            <small id="syncMeta">ESPN 공개 스코어보드 확인 중</small>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button">새로고침</button>
+        </div>
+
+        <article class="status-card" id="statusCard" aria-live="polite">
+          <p class="eyebrow">대한민국 기준선</p>
+          <h1 id="statusTitle">계산 중</h1>
+          <p id="statusCopy">
+            한국은 A조 3위, 승점 3 · 골득실 -1 · 득점 2로 3위표 결과를
+            기다립니다.
+          </p>
+          <div class="meter" aria-hidden="true">
+            <span id="meterFill"></span>
+          </div>
+          <div class="metric-grid">
+            <div>
+              <span>한국보다 아래</span>
+              <strong id="belowCount">-</strong>
+            </div>
+            <div>
+              <span>3위표 범위</span>
+              <strong id="rankRange">-</strong>
+            </div>
+            <div>
+              <span>동률 변수</span>
+              <strong id="tieCount">-</strong>
+            </div>
+            <div>
+              <span>남은 경기</span>
+              <strong id="openMatchCount">-</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="compact-card">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">핵심 루트</p>
+              <h2>지금 봐야 할 조</h2>
+            </div>
+            <span class="pill">자동 판정</span>
+          </div>
+          <div class="priority-list" id="priorityList"></div>
+        </article>
+      </section>
+
+      <section class="section" id="matches">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Fixtures</p>
+            <h2>남은 경기와 입력값</h2>
+          </div>
+          <div class="button-row">
+            <button class="text-button is-active" data-preset="odds" type="button">
+              배당예측
+            </button>
+            <button class="text-button" data-preset="current" type="button">
+              현재값
+            </button>
+            <button class="text-button" data-preset="survival" type="button">
+              생존 루트
+            </button>
+            <button class="text-button" data-preset="draws" type="button">
+              전부 무승부
+            </button>
+          </div>
+        </div>
+        <p class="hint">
+          종료된 경기는 ESPN 결과로 잠깁니다. 예정 경기는 점수를 바꿔 경우의 수를
+          확인할 수 있고, 실제 결과가 들어오면 자동으로 덮어씁니다. 기본값은
+          ESPN에 포함된 DraftKings 배당을 승무패·O/U·스프레드로 환산한 예측입니다.
+        </p>
+        <div class="match-list" id="matchList"></div>
+      </section>
+
+      <section class="section" id="thirds">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Third-place Table</p>
+            <h2>3위 전체 순위</h2>
+          </div>
+          <span class="table-note">8위 선 아래면 탈락권</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>순위</th>
+                <th>팀</th>
+                <th>조</th>
+                <th>승점</th>
+                <th>득실</th>
+                <th>득점</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="thirdTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="bracket">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Round of 32</p>
+            <h2>32강 후보 대진</h2>
+          </div>
+        </div>
+        <article class="compact-card" id="koreaBracket"></article>
+        <div class="bracket-list" id="bracketList"></div>
+      </section>
+
+      <section class="section notes">
+        <p>
+          데이터 출처는 ESPN 공개 스코어보드 API입니다. 예정 경기의 기본 예측은
+          ESPN 응답에 포함된 DraftKings 배당을 사용합니다. 승무패는 머니라인의
+          내재확률이 가장 높은 결과를 쓰고, 스코어는 O/U와 스프레드로 환산합니다.
+        </p>
+        <p>
+          규정은 12개 조 1·2위 + 3위 상위 8팀, 3위표 타이브레이커
+          승점·골득실·득점·팀 컨덕트·FIFA 랭킹 순서를 적용했습니다. 배당 기반
+          예측은 베팅 조언이 아니며, 팀 컨덕트 동률은 공식 카드 누적 확인이 필요합니다.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
